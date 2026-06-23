@@ -1,0 +1,5 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tailwind base styles only live here; app-specific styles remain in global.css */

@@ -1,0 +1,1463 @@
+:root{
+  --bg: #0f172a;
+  --panel: rgba(255,255,255,0.06);
+  --panel2: rgba(255,255,255,0.08);
+  --text: rgba(255,255,255,0.92);
+  --muted: rgba(255,255,255,0.68);
+  --border: rgba(255,255,255,0.12);
+  --shadow: 0 18px 60px rgba(0,0,0,0.35);
+  --accent: #7c3aed; /* violet */
+  --accent2: #06b6d4; /* cyan */
+  --good: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  --radius-xl: 22px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 10px;
+
+  --focus: 0 0 0 4px rgba(124,58,237,0.35);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme="light"]{
+  --bg: #f6f7fb;
+  --panel: rgba(0,0,0,0.04);
+  --panel2: rgba(0,0,0,0.06);
+  --text: rgba(2,6,23,0.92);
+  --muted: rgba(2,6,23,0.66);
+  --border: rgba(2,6,23,0.12);
+  --shadow: 0 18px 60px rgba(2,6,23,0.12);
+  --focus: 0 0 0 4px rgba(124,58,237,0.22);
+}
+
+*{ box-sizing: border-box; }
+html, body{ height: 100%; overflow: hidden; }
+body{
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(124,58,237,0.35), transparent 55%),
+    radial-gradient(900px 500px at 90% 0%, rgba(6,182,212,0.22), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+}
+
+a{ color: inherit; text-decoration: none; }
+button, input, textarea, select{
+  font: inherit;
+}
+
+.container{
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+.grid{
+  display: grid;
+  gap: 16px;
+}
+
+.card{
+  background:
+    linear-gradient(180deg, var(--panel), rgba(255,255,255,0.02));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.22);
+  overflow: hidden;
+}
+
+.card .card-inner{
+  padding: 32px;
+}
+
+.section-title{
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.muted{
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+hr.sep{
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 14px 0;
+}
+
+.row{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.spread{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.03);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.btn{
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease, opacity .12s ease;
+  user-select: none;
+}
+
+.btn:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,0.085);
+  border-color: rgba(255,255,255,0.2);
+}
+
+.btn:active{
+  transform: translateY(0px);
+}
+
+.btn:focus{
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.btn-primary{
+  background: linear-gradient(135deg, rgba(124,58,237,0.95), rgba(6,182,212,0.7));
+  border-color: rgba(255,255,255,0.12);
+}
+
+.btn-ghost{
+  background: transparent;
+}
+
+.input, .textarea, .select{
+  width: 100%;
+  height: 56px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  padding: 0 18px;
+  font-size: 16px;
+  transition: box-shadow .12s ease, border-color .12s ease, background .12s ease;
+}
+
+.textarea{
+  min-height: 140px;
+  height: auto;
+  resize: vertical;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.input:focus, .textarea:focus, .select:focus{
+  outline: none;
+  box-shadow: var(--focus);
+  border-color: rgba(124,58,237,0.45);
+}
+
+.kbd{
+  font-size: 11px;
+  padding: 3px 7px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  color: var(--muted);
+}
+
+.template-pill{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  cursor: pointer;
+  background: rgba(255,255,255,0.03);
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+}
+.template-pill:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,0.06);
+}
+.template-pill[data-active="true"]{
+  border-color: rgba(124,58,237,0.55);
+  background: rgba(124,58,237,0.15);
+}
+
+@media (max-width: 980px){
+  .container{ padding-top: 18px; }
+}
+
+@media (max-width: 820px){
+  .stack-mobile{
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* App-specific polish */
+.hero{
+  display:flex;
+  align-items:flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 18px 14px;
+}
+
+.kicker{
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.hero-title{
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.hero-subtitle{
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.hero-actions{
+  margin-top: 14px;
+  display:flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items:center;
+}
+
+.hero-meta{
+  display:flex;
+  gap: 10px;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-top: 6px;
+}
+
+/* Template picker buttons */
+.template-pill{
+  text-align:left;
+}
+.template-pill:focus{
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+/* Improve mobile cards readability */
+.card{
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+@media (max-width: 820px){
+  .hero{
+    flex-direction: column;
+  }
+  .hero-meta{
+    align-items:flex-start;
+  }
+}
+
+/* --- App additions: ATS, template previews, chips, toasts --- */
+.template-preview-grid{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.template-mini{
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.02);
+  overflow:hidden;
+}
+.template-mini[data-active="true"]{
+  border: 2px solid #7C3AED;
+  box-shadow: 0 10px 30px rgba(124,58,237,.15);
+  background: rgba(124,58,237,0.12);
+}
+.template-mini .mini-inner{
+  padding: 12px 12px 10px;
+}
+.template-mini .mini-title{
+  font-weight: 850;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+.template-mini .mini-sub{
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.35;
+}
+.template-mini .mini-resume{
+  margin-top: 10px;
+  height: 96px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  position: relative;
+  overflow:hidden;
+}
+.template-mini .mini-line{
+  position:absolute;
+  left: 10px;
+  right: 10px;
+  height: 10px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.09);
+}
+.template-mini .mini-line.l1{ top: 12px; width: 80%; }
+.template-mini .mini-line.l2{ top: 30px; width: 92%; }
+.template-mini .mini-line.l3{ top: 48px; width: 70%; }
+.template-mini .mini-tag{
+  position:absolute;
+  left: 10px;
+  top: 64px;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.14);
+  color: rgba(255,255,255,0.75);
+  background: rgba(255,255,255,0.04);
+}
+
+@media (max-width: 980px){
+  .template-preview-grid{ grid-template-columns: 1fr; }
+}
+
+/* Editor chips and skill tags */
+.chip-row{
+  display:flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.03);
+  color: var(--text);
+  font-size: 12px;
+}
+.chip-x{
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(0,0,0,0.15);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: rgba(255,255,255,0.85);
+}
+
+.toast{
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 9999;
+  max-width: 360px;
+}
+.toast .toast-inner{
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: rgba(0,0,0,0.25);
+  box-shadow: var(--shadow);
+  padding: 12px 14px;
+}
+.toast .toast-title{
+  font-weight: 900;
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+.toast .toast-body{
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Desktop builder split + sticky, A4-like preview */
+.builder-grid{
+  display:grid;
+  grid-template-columns: 1fr 1.15fr; /* ~45/55 */
+  gap: 20px;
+  align-items: start;
+}
+
+/* --- Builder layout + spacing --- */
+
+/* Split builder UI:
+   - Left editor (30–40%)
+   - Right preview (60–70%)
+*/
+.builder-root{
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr; /* ~46/54 fallback */
+  gap: 20px;
+  align-items: start;
+}
+
+/* Ensure explicit left/right usage from BuilderFull.jsx */
+.builder-full{
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr; /* ~46/54 */
+  gap: 20px;
+  align-items: start;
+  height: 100vh;
+  max-height: 100vh;
+  padding-bottom: 10px; /* keep toolbar spacing comfortable */
+}
+
+.builder-left{
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  display:flex;
+  flex-direction: column;
+}
+
+.builder-right{
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  display:flex;
+  flex-direction: column;
+}
+
+/* Tabs (fix “PersonalSummary…” broken look) */
+.builder-tabs{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.builder-section-item{
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+}
+
+.builder-section-item:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.18);
+}
+
+.builder-section-item.active{
+  border-color: rgba(124,58,237,0.55);
+  background: rgba(124,58,237,0.15);
+}
+
+.editor-card{
+  margin-top: 14px;
+  overflow: auto;
+  padding-right: 6px; /* avoid scrollbar overlay */
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.ats-header{
+  display:flex;
+  gap: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ats-score-card{
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius-xl);
+  padding: 14px 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  width: 100%;
+}
+
+.ats-score{
+  font-weight: 950;
+  letter-spacing: -0.02em;
+  font-size: 18px;
+}
+
+.ats-strong{
+  font-weight: 900;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.ats-check{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  margin-top: 10px;
+}
+
+.ats-check-icon{
+  width: 18px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-weight: 950;
+}
+
+.ats-check-label{
+  font-weight: 800;
+  font-size: 12.5px;
+}
+
+.ats-warn-row .ats-check-icon{
+  color: var(--warning);
+}
+
+.ats-card-foot{
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+/* Form input polish (make default HTML inputs match design) */
+.form-grid input,
+.form-grid textarea,
+.form-grid select{
+  border-radius: 12px;
+  padding: 14px 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.form-grid label{
+  font-weight: 900;
+  color: rgba(255,255,255,0.86);
+  font-size: 12.5px;
+  letter-spacing: -0.01em;
+}
+
+
+/* Form grid requested by Digital Heroes */
+.form-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.input-group{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Editor chips (skills) requested as [Java ✕] style */
+.chip-row{
+  display:flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1;
+}
+
+.chip-x{
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(0,0,0,0.12);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: rgba(255,255,255,0.88);
+  padding: 0;
+}
+
+/* Sticky preview while scrolling the form */
+.builder-preview-sticky{
+  position: sticky;
+  top: 20px;
+}
+
+/* --- A4-like preview (BuilderFull.jsx classes) --- */
+
+/* Wrapper that should visually look like an A4 sheet */
+.preview-paper-shell{
+  width: 100%;
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Toolbar spacing */
+.preview-toolbar{
+  width: 100%;
+  display:flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.preview-a4-capture{
+  width: 794px;
+  min-width: 794px;
+  max-width: 794px;
+
+  background: transparent;
+  padding: 0;
+  border-radius: 12px;
+}
+
+/* Inner A4 page */
+.preview-a4-inner{
+  width: 794px;
+  min-height: 1123px;
+  background: #ffffff;
+  border-radius: 0;
+  box-shadow: 0 20px 60px rgba(0,0,0,.18);
+  overflow: hidden;
+}
+
+/* Keep live preview scaled correctly (transform is already applied inline) */
+.preview-a4-inner > *{
+  color: #111827;
+}
+
+/* Fallback: for small screens, keep aspect ratio */
+@media (max-width: 820px){
+  .preview-a4-capture{
+    width: calc(100vw - 32px);
+    min-width: 0;
+    max-width: none;
+    margin: 0 auto;
+  }
+  .preview-a4-inner{
+    width: 100%;
+    aspect-ratio: 794 / 1123;
+    min-height: 0;
+  }
+}
+
+/* A4-like scrollable preview area (legacy helper kept) */
+.resume-preview-a4{
+  width: 794px;
+  height: 1123px;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  background: #fff;
+  border-radius: 0;
+  box-shadow: none;
+  border: 0;
+
+  margin: 0 auto;
+}
+
+/* Keep A4 ratio on smaller screens by scaling the inner resume */
+@media (max-width: 820px){
+  .resume-preview-a4{
+    width: calc(100vw - 32px);
+    height: auto;
+    aspect-ratio: 794 / 1123;
+  }
+}
+
+/* The embedded resume HTML should fill the wrapper */
+.resume-preview-a4 #resume-preview,
+.resume-preview-a4 .resume-preview-html,
+.resume-preview-a4 .preview-scale{
+  width: 100%;
+  display: block;
+}
+
+/* Ensure no extra whitespace from the card container */
+.builder-preview{
+  min-height: 680px;
+  display:flex;
+  flex-direction:column;
+}
+
+/* Keep existing preview helpers compatible */
+.builder-preview [data-preview-scroll]{
+  overflow: auto;
+}
+
+.builder-preview .preview-card .preview-scale{
+  transform-origin: top left;
+  width: 100%;
+  max-width: 100%;
+  display: block;
+}
+
+/* Ensure preview container can grow instead of leaving large white space */
+.builder-preview .preview-card{
+  height: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.builder-preview .preview-card .card-inner{
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.builder-preview .preview-card .card-inner > div{
+  flex: 0 0 auto;
+}
+
+.builder-preview .preview-card .card-inner [style]{
+  min-height: 0;
+}
+
+.builder-preview .preview-card .card-inner .muted{
+  margin-top: 10px;
+}
+
+/* =========================
+   Resume template CSS
+   (used by BuilderFull.jsx via dangerouslySetInnerHTML)
+   ========================= */
+
+.resume-wrap{
+  width: 100%;
+  background: #fff;
+  color: #111827;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+}
+
+.classic-ats{
+  background: #ffffff;
+}
+
+.resume-light .sec-title span{
+  color: #111827;
+}
+
+.resume-light{
+  --resume-accent: #7c3aed;
+  --resume-muted: rgba(17,24,39,0.72);
+  --resume-border: rgba(17,24,39,0.14);
+}
+
+.resume-modern{
+  --resume-accent: #06b6d4;
+  --resume-muted: rgba(2,132,199,0.75);
+  --resume-border: rgba(2,132,199,0.18);
+}
+
+.resume-exec{
+  --resume-accent: #111827;
+  --resume-muted: rgba(17,24,39,0.72);
+  --resume-border: rgba(17,24,39,0.14);
+}
+
+.resume-min{
+  --resume-accent: #111827;
+  --resume-muted: rgba(17,24,39,0.70);
+  --resume-border: rgba(17,24,39,0.10);
+}
+
+.resume-dark{
+  --resume-accent: #06b6d4;
+  --resume-muted: rgba(255,255,255,0.72);
+  --resume-border: rgba(255,255,255,0.18);
+  background: #0b1220;
+  color: #e5e7eb;
+}
+
+.resume-uiux{
+  --resume-accent: #7c3aed;
+  --resume-muted: rgba(17,24,39,0.70);
+  --resume-border: rgba(124,58,237,0.18);
+}
+
+.resume-se{
+  --resume-accent: #2563eb;
+  --resume-muted: rgba(17,24,39,0.70);
+  --resume-border: rgba(37,99,235,0.18);
+}
+
+.resume-wrap .header-block{
+  /* Canva-like ATS header spacing */
+  padding: 10px 34px 8px;
+  border-bottom: 2px solid #D1D5DB; /* thin gray */
+}
+
+.resume-wrap .divider-line{
+  height: 1px;
+  width: 100%;
+  background: rgba(17,24,39,0.18);
+  margin-bottom: 8px;
+}
+
+/* Keep summary divider tight like the Canva ATS example */
+.resume-wrap .divider-line-summary{
+  height: 1px;
+  width: 100%;
+  background: rgba(17,24,39,0.18);
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+/* ATS templates: use thin gray dividers */
+.classic-ats .divider-line,
+.resume-light .divider-line{
+  background: #D1D5DB;
+  opacity: 1;
+  height: 1px;
+}
+
+/* ATS contact: compact rows, allow wrap */
+.classic-ats .contact-row,
+.resume-light .contact-row{
+  flex-wrap: wrap !important;
+  white-space: normal !important;
+  overflow: visible;
+  gap: 6px 14px;
+}
+
+.resume-name{
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0px;
+  text-align: center;
+}
+
+.resume-tagline{
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--resume-muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.contact-list{
+  display:flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items:center;
+}
+
+.contact-line{
+  display:flex;
+  gap: 8px;
+  align-items:center;
+  color: var(--resume-muted);
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+.resume-wrap .icon{
+  font-size: 12.5px;
+  color: var(--resume-accent);
+  width: 16px;
+  display:inline-flex;
+  justify-content:center;
+}
+
+.resume-body{
+  padding: 14px 34px 22px;
+  display:grid;
+  grid-template-columns: 35% 65%;
+  gap: 22px;
+}
+
+/* Professional summary like Canva: compact centered block */
+.about-section{
+  margin: 18px auto 20px;
+  max-width: 70%;
+}
+.about-section .about-heading{
+  width: 100%;
+  text-align: center;
+}
+.about-section .about-body{
+  text-align: center;
+  font-size: 11.5px;
+  line-height: var(--resume-base-line-height, 1.5);
+}
+
+.left-column{
+  display:flex;
+  flex-direction: column;
+  gap: 14px;
+
+  /* Vertical divider between Education/Skills and Experience/Projects */
+  border-right: 2px solid #d1d5db;
+  padding-right: 18px;
+}
+
+.right-column{
+  display:flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ATS resume breathing + hierarchy */
+.resume-wrap .section{
+  margin-bottom: var(--resume-section-gap, 24px);
+}
+.sec-title{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sec-title span{
+  font-size: 13px;
+  letter-spacing: 2px; /* keep, Canva style */
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #111827;
+}
+
+.resume-dark .sec-title span,
+.resume-dark .resume-name,
+.resume-dark .resume-tagline,
+.resume-dark .contact-line{
+  color: #e5e7eb;
+}
+
+.resume-wrap .section{
+  break-inside: avoid;
+}
+
+.resume-wrap .row{
+  display:flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.resume-wrap .row-top{
+  display:flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.resume-wrap .row-main{
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-size: 11.2px;
+  color: #111827;
+}
+
+.resume-dark .row-main{
+  color: #e5e7eb;
+}
+
+.resume-wrap .row-meta{
+  font-size: 10px;
+  color: rgba(17,24,39,0.55);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.resume-wrap .row-sub{
+  font-size: 11.5px;
+  color: rgba(17,24,39,0.72);
+  line-height: 1.35;
+}
+
+.resume-wrap .row-desc{
+  font-size: 11px;
+  color: rgba(17,24,39,0.78);
+  line-height: var(--resume-base-line-height, 1.5);
+}
+
+.resume-dark .row-desc{
+  color: rgba(229,231,235,0.88);
+}
+
+.skills-chips{
+  display:flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-chip{
+  display:inline-flex;
+  padding: 5px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--resume-border);
+  background: rgba(124,58,237,0.06);
+  color: #111827;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.resume-modern .skill-chip{
+  background: rgba(6,182,212,0.08);
+}
+
+.resume-min .skill-chip{
+  background: rgba(17,24,39,0.04);
+}
+
+.resume-dark .skill-chip{
+  background: rgba(6,182,212,0.08);
+  color: #e5e7eb;
+}
+
+.proj-block{
+  margin-bottom: 14px;
+}
+
+.proj-top{
+  display:flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items:flex-start;
+}
+
+.proj-title{
+  font-weight: 900;
+  font-size: 12.8px;
+  letter-spacing: -0.01em;
+  color: #111827;
+}
+
+.proj-links{
+  font-size: 11px;
+  color: rgba(17,24,39,0.62);
+  text-align:right;
+  max-width: 220px;
+}
+
+.proj-tech{
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--resume-muted);
+  line-height: 1.6;
+}
+
+.bullets{
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--resume-muted);
+}
+
+.bullets li{
+  margin: 3px 0;
+  font-size: 11px;
+  line-height: var(--resume-base-line-height, 1.5);
+}
+
+/* Ensure A4-like printing area doesn't get weird margins */
+.preview-a4-inner .resume-wrap{
+  width: 100%;
+  min-height: 1123px;
+  box-sizing: border-box;
+}
+
+/* Small screen scaling: rely on existing media query for .preview-a4-inner width/aspect-ratio */
+
+/* =========================
+   Premium buttons + toasts polish (BuilderFull.jsx)
+   ========================= */
+
+.premium-card{
+  padding: 18px 16px;
+}
+
+.premium-title{
+  font-weight: 950;
+  letter-spacing: -0.02em;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.premium-actions{
+  display:flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-start;
+}
+
+.premium-action{
+  width: 100%;
+  display:flex;
+  align-items:center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 900;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: linear-gradient(135deg, rgba(124,58,237,0.18), rgba(6,182,212,0.10));
+  cursor: pointer;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease, opacity .12s ease;
+  padding: 12px 12px;
+}
+
+.premium-action:hover{
+  transform: translateY(-1px);
+  border-color: rgba(255,255,255,0.22);
+  background: linear-gradient(135deg, rgba(124,58,237,0.26), rgba(6,182,212,0.16));
+}
+
+.premium-action:active{
+  transform: translateY(0px);
+}
+
+.premium-action:disabled{
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.premium-loading{
+  font-weight: 950;
+  color: rgba(255,255,255,0.9);
+}
+
+/* Used in BuilderFull.jsx as a wrapper class */
+.card-glass{
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+}
+
+/* =========================
+   Phase 1: premium paper + workspace + nav + panels
+   ========================= */
+
+/* 1) Make preview look like a real sheet of paper */
+.resume-page{
+  background:#fff;
+  border-radius:8px;
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.18),
+    0 0 0 1px rgba(0,0,0,.05);
+}
+
+/* gray workspace background behind paper */
+.preview-workspace{
+  width: 100%;
+  padding: 16px;
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03)),
+    radial-gradient(900px 500px at 20% 0%, rgba(124,58,237,0.12), transparent 55%),
+    rgba(255,255,255,0.03);
+  border: 1.5px solid rgba(124,58,237,0.42); /* clearer preview boundary */
+  box-shadow:
+    0 18px 60px rgba(0,0,0,0.18),
+    inset 0 0 0 1px rgba(255,255,255,0.12);
+  overflow: hidden;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* 2) Left icon navigation */
+.builder-leftnav{
+  display:flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+/* Quick 2x2 layout for Personal / Summary / Experience / All */
+.builder-primary-tabs{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+/* Smaller, consistent button sizing inside Builder panels
+   (prevents layout jitter + helps “fit correctly” across widths) */
+.builder-left .btn,
+.builder-right .btn{
+  padding: 6.5px 9px;
+  border-radius: 12px;
+  font-size: 12.4px;
+  line-height: 1.1;
+  min-height: 32px;
+}
+.builder-left .builder-leftnav-item{
+  padding: 8px 10px;
+  min-height: 38px;
+}
+.builder-leftnav-item .builder-leftnav-emoji{
+  width: 20px;
+  height: 20px;
+}
+
+.builder-leftnav-item{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  cursor: pointer;
+  user-select: none;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.builder-leftnav-item:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.20);
+}
+
+.builder-leftnav-item.active{
+  border-color: rgba(124,58,237,0.55);
+  background: rgba(124,58,237,0.15);
+}
+
+/* icons as first token */
+.builder-leftnav-emoji{
+  width: 22px;
+  height: 22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size: 16px;
+}
+
+/* 4) ATS suggestions panel */
+.ats-suggestions{
+  margin-top: 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.03);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.ats-suggestions-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ats-suggestions-score{
+  font-weight: 950;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+.ats-suggestions-badge{
+  font-weight: 900;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.ats-suggestions-list{
+  display:flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ats-suggestion-row{
+  display:flex;
+  align-items:flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.02);
+}
+
+.ats-suggestion-row.ok{
+  border-color: rgba(34,197,94,0.25);
+  background: rgba(34,197,94,0.08);
+}
+
+.ats-suggestion-row.warn{
+  border-color: rgba(245,158,11,0.26);
+  background: rgba(245,158,11,0.09);
+}
+
+.ats-suggestion-icon{
+  width: 20px;
+  display:flex;
+  justify-content:center;
+  font-weight: 950;
+}
+
+.ats-suggestion-text{
+  font-size: 12.8px;
+  color: var(--text);
+  line-height: 1.35;
+  font-weight: 850;
+}
+
+.ats-suggestion-sub{
+  font-size: 12.2px;
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+/* 3) Template preview gallery “real mini frames” */
+.template-gallery-frames{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.template-frame{
+  position: relative;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  padding: 12px 12px 14px;
+  overflow:hidden;
+  cursor:pointer;
+  transition: transform .12s ease, border-color .12s ease, background .12s ease;
+  user-select:none;
+}
+
+.template-frame:hover{
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,0.22);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+}
+
+.template-frame[data-active="true"]{
+  border-color: rgba(124,58,237,0.70);
+  box-shadow: 0 16px 40px rgba(124,58,237,0.18);
+  background:
+    linear-gradient(180deg, rgba(124,58,237,0.18), rgba(255,255,255,0.02));
+}
+
+.template-frame-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.template-frame-title{
+  font-weight: 950;
+  letter-spacing: -0.02em;
+  font-size: 13.5px;
+}
+
+.template-frame-tag{
+  font-weight: 900;
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.85);
+}
+
+.template-frame-preview{
+  margin-top: 10px;
+  height: 92px;
+  border-radius: 14px;
+  border: 1px dashed rgba(255,255,255,0.18);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.00));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  position: relative;
+}
+
+.template-frame-preview pre{
+  margin:0;
+  padding: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+  color: rgba(255,255,255,0.78);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.template-frame-preview .mini-accent{
+  position:absolute;
+  inset:auto auto 10px 10px;
+  width: 70px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(124,58,237,0.35);
+  filter: blur(0.2px);
+}
+
+/* responsive */
+@media (max-width: 980px){
+  .template-gallery-frames{ grid-template-columns: 1fr; }
+}
