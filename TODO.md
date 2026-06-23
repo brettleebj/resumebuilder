@@ -48,6 +48,7 @@
 
 ## QA / Smoke Test
 - [ ] Local restore message (if already present or add toast)
+- [x] Fix React Router-style Vercel SPA routing for `/builder` (vercel.json rewrite)
 - [ ] PDF download works
 - [ ] ATS score checker + validation works
 - [ ] Template selection updates preview
